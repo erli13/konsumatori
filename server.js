@@ -9,7 +9,7 @@ const io = new Server(server);
 
 app.use(express.static("public"));
 
-// Rruga për Lojtarët (Root URL: domain.com)
+// Rruga për Lojtarët (Root URL: domain.com) yes
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "player.html"));
 });
