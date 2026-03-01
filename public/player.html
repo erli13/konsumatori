@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luaj - Konsumatori Dixhital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+
+        <div id="player-stats" class="stats-board hidden" style="margin-bottom: 20px;">
+            <div class="stat"><span class="stat-label">Privatësia</span><span id="p-val" class="stat-value">50</span>
+            </div>
+            <div class="stat"><span class="stat-label">Buxheti</span><span id="b-val" class="stat-value">50</span></div>
+            <div class="stat"><span class="stat-label">Ndikimi</span><span id="i-val" class="stat-value">50</span></div>
+        </div>
+
+        <div id="join-screen">
+            <h1>Hyr në Lojë</h1>
+            <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+                <input type="text" id="pin-input" placeholder="Kodi i Dhomës (PIN)">
+                <input type="text" id="name-input" placeholder="Nofka (Nickname)">
+                <button id="join-btn" class="btn">Hyr</button>
+            </div>
+            <p id="error-msg" style="color: #e74c3c; margin-top: 15px; font-weight: bold;"></p>
+        </div>
+
+        <div id="waiting-screen" class="hidden">
+            <h2 class="pulse-green">Je brenda!</h2>
+            <p style="margin-top: 15px;">Shiko ekranin e madh. Loja po fillon...</p>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <h2 style="margin-bottom: 20px;">Bëj zgjedhjen tënde:</h2>
+            <div class="button-group">
+                <button id="choice1-btn" class="btn">Zgjedhja 1</button>
+                <button id="choice2-btn" class="btn">Zgjedhja 2</button>
+            </div>
+        </div>
+
+        <div id="voted-screen" class="hidden" style="padding: 30px; border-radius: 15px; transition: background 0.3s;">
+            <h2 id="vote-title">Duke llogaritur...</h2>
+            <p id="vote-desc" style="margin-top: 15px;">Duke pritur lojtarët e tjerë...</p>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="player.js"></script>
+</body>
+
+</html>

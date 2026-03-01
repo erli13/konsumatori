@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Host - Konsumatori Dixhital</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+    <div class="game-container">
+        <div id="setup-screen">
+            <h1>Paneli i Hostit</h1>
+            <button id="create-btn" class="btn">Krijo Dhomë</button>
+        </div>
+
+        <div id="lobby-screen" class="hidden">
+            <h1>Kodi i Dhomës: <span id="room-pin" class="pulse-green">...</span></h1>
+        
+            <div id="qrcode"
+                style="margin: 20px auto; background: white; padding: 15px; border-radius: 10px; width: fit-content;"></div>
+        
+            <h3 style="margin-top: 20px;">Lojtarët: <span id="player-count">0</span></h3>
+            <ul id="players-list" style="list-style: none; padding: 0; min-height: 50px;"></ul>
+            <button id="start-btn" class="btn restart-btn hidden" style="margin-top: 20px;">Fillo Lojën</button>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <h2 id="scenario-number" style="color: #00d2ff; font-size: 16px; text-transform: uppercase;">Situata 1</h2>
+            <div id="scenario-text" class="scenario-box" style="font-size: 24px; font-weight: bold;">
+                Pyetja shfaqet këtu...
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <div class="stat-label">Vota të mbledhura: <span id="votes-cast"
+                        style="color: #38ef7d; font-weight: bold; font-size: 18px;">0</span>/<span
+                        id="total-players">0</span></div>
+            </div>
+
+            <button id="next-btn" class="btn hidden">Kalo te Situata Tjeter ➔</button>
+        </div>
+
+        <div id="leaderboard-screen" class="hidden">
+            <h1 class="pulse-green">Rezultatet Përfundimtare!</h1>
+            <ul id="leaderboard-list" style="list-style: none; padding: 0; margin-top: 20px; font-size: 20px;"></ul>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="host.js"></script>
+</body>
+
+</html>
